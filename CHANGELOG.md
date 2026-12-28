@@ -13,6 +13,8 @@ and this project adheres to
 ### Changed
 
 - 🔧(compose) run the dev celery worker with 2 processes #3205
+- ⬆️(frontend) upgrade BlockNote to 0.59.0, which renders the diagrams
+  without Mermaid #3214
 
 ### Fixed
 

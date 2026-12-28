@@ -7,8 +7,7 @@ import {
   getFormattingToolbarItems,
   useBlockNoteEditor,
 } from '@blocknote/react';
-import dynamic from 'next/dynamic';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useConfig } from '@/core/config/api';
@@ -20,21 +19,13 @@ import { getCalloutFormattingToolbarItems } from '../custom-blocks';
 
 import { FileDownloadButton } from './FileDownloadButton';
 import { MarkdownButton } from './MarkdownButton';
-
-const ModalConfirmDownloadUnsafe = dynamic(
-  () =>
-    import('./ModalConfirmDownloadUnsafe').then((mod) => ({
-      default: mod.ModalConfirmDownloadUnsafe,
-    })),
-  { ssr: false },
-);
+import { useConfirmDownloadUnsafe } from './useConfirmDownloadUnsafe';
 
 const AIToolbarButton = BlockNoteAI?.AIToolbarButton;
 
 export const BlockNoteToolbar = ({ aiAllowed }: { aiAllowed: boolean }) => {
   const editor = useBlockNoteEditor();
-  const [confirmOpen, setIsConfirmOpen] = useState(false);
-  const [onConfirm, setOnConfirm] = useState<() => void | Promise<void>>();
+  const { openConfirm, confirmModal } = useConfirmDownloadUnsafe();
   const { t } = useTranslation();
   const { data: conf } = useConfig();
 
@@ -62,13 +53,7 @@ export const BlockNoteToolbar = ({ aiAllowed }: { aiAllowed: boolean }) => {
       toolbarItems.splice(
         fileDownloadButtonIndex,
         1,
-        <FileDownloadButton
-          key="fileDownloadButton"
-          open={(onConfirm) => {
-            setIsConfirmOpen(true);
-            setOnConfirm(() => onConfirm);
-          }}
-        />,
+        <FileDownloadButton key="fileDownloadButton" open={openConfirm} />,
       );
     }
 
@@ -81,7 +66,7 @@ export const BlockNoteToolbar = ({ aiAllowed }: { aiAllowed: boolean }) => {
     });
 
     return toolbarItems;
-  }, [editor, t]);
+  }, [editor, openConfirm, t]);
 
   const formattingToolbar = useCallback(() => {
     return (
@@ -111,12 +96,7 @@ export const BlockNoteToolbar = ({ aiAllowed }: { aiAllowed: boolean }) => {
   return (
     <>
       <FormattingToolbarController formattingToolbar={formattingToolbar} />
-      {confirmOpen && (
-        <ModalConfirmDownloadUnsafe
-          onClose={() => setIsConfirmOpen(false)}
-          onConfirm={onConfirm}
-        />
-      )}
+      {confirmModal}
     </>
   );
 };
