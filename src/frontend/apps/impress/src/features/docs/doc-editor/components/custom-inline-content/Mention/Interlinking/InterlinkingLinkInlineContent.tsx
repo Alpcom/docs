@@ -150,7 +150,13 @@ export const InterlinkingLinkExternal = ({
     queryClient.getQueryData<Doc>([KEY_DOC, { id: docId }])?.title ||
     path;
 
-  return <a href={`${window.location.origin}${path}`}>{text}</a>;
+  return (
+    <a
+      href={`${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`}
+    >
+      {text}
+    </a>
+  );
 };
 
 /**

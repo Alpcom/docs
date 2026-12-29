@@ -23,7 +23,7 @@ export const createInlineContentMappingInterlinkingLinkODT =
       : getEmojiAndTitle(title);
     const url =
       window.location.origin +
-      `/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`;
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`;
 
     // Create ODT hyperlink using React.createElement to avoid TypeScript JSX namespace issues
     // Uses the same structure as BlockNote's default link mapping

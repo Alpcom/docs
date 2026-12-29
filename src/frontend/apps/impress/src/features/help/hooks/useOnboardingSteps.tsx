@@ -49,7 +49,7 @@ export const useOnboardingSteps = () => {
           <video
             src={t('src_img_onboarding_step_1', {
               description: 'URL of onboarding step 1 preview image',
-              defaultValue: '/assets/on-boarding/step_1_EN.webm',
+              defaultValue: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/on-boarding/step_1_EN.webm`,
             })}
             aria-label={t('Compose your doc easily', {
               description: 'Product tour step title',
@@ -85,7 +85,7 @@ export const useOnboardingSteps = () => {
           <video
             src={t('src_img_onboarding_step_2', {
               description: 'URL of onboarding step 2 preview image',
-              defaultValue: '/assets/on-boarding/step_2_EN.webm',
+              defaultValue: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/on-boarding/step_2_EN.webm`,
             })}
             aria-label={t('Format your content with the toolbar', {
               description: 'Product tour step title',
@@ -121,7 +121,7 @@ export const useOnboardingSteps = () => {
           <Image
             src={t('src_img_onboarding_step_3', {
               description: 'URL of onboarding step 3 preview image',
-              defaultValue: '/assets/on-boarding/step_3_EN.webp',
+              defaultValue: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/on-boarding/step_3_EN.webp`,
             })}
             alt={t('Share and collaborate with ease', {
               description: 'Product tour step title',
@@ -169,7 +169,7 @@ export const useOnboardingSteps = () => {
           <Image
             src={t('src_img_onboarding_step_4', {
               description: 'URL of onboarding step 4 preview image',
-              defaultValue: '/assets/on-boarding/step_4_EN.webp',
+              defaultValue: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/on-boarding/step_4_EN.webp`,
             })}
             alt={t('Draw inspiration from the content library', {
               description: 'Product tour step title',

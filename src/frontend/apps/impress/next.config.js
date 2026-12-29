@@ -9,6 +9,7 @@ const buildId = crypto.randomBytes(256).toString('hex').slice(0, 8);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: ['docs.127.0.0.1.nip.io'],
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   output: 'export',
   trailingSlash: true,
   images: {

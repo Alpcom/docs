@@ -10,7 +10,9 @@
  */
 export const backendUrl = () =>
   process.env.NEXT_PUBLIC_API_ORIGIN ||
-  (typeof window !== 'undefined' ? window.location.origin : '');
+  (typeof window !== 'undefined'
+    ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}`
+    : '');
 
 /**
  * Constructs the full base API URL, including the versioned path (e.g., `/api/v1.0/`).

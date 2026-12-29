@@ -19,7 +19,7 @@ const getSafeRefreshUrl = (target?: string): string | undefined => {
   }
 
   const url = new URL(target, window.location.origin);
-  return url.pathname + url.search + url.hash;
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${url.pathname}${url.search}${url.hash}`;
 };
 
 interface ErrorPageProps {

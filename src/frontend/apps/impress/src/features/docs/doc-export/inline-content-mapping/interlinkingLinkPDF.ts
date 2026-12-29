@@ -23,7 +23,7 @@ export const createInlineContentMappingInterlinkingLinkPDF =
       : getEmojiAndTitle(title);
     const url =
       window.location.origin +
-      `/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`;
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`;
 
     if (emoji) {
       return `#link(${strLit(url)})[#${strLit(`${emoji} ${titleWithoutEmoji}`)}]`;

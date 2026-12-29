@@ -198,7 +198,9 @@ export function HomeContent() {
                 isSmallDevice={isMobile}
                 illustration={isFrLanguage ? SC1ResponsiveFr : SC1ResponsiveEn}
                 video={
-                  isFrLanguage ? `/assets/SC1-fr.webm` : `/assets/SC1-en.webm`
+                  isFrLanguage
+                    ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/SC1-fr.webm`
+                    : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/SC1-en.webm`
                 }
                 title={t('An uncompromising writing experience.', {
                   description: 'Home page section title',

@@ -90,7 +90,9 @@ export const Auth = ({ children }: PropsWithChildren) => {
     if (config?.FRONTEND_HOMEPAGE_FEATURE_ENABLED) {
       if (pathname !== HOME_URL) {
         setIsRedirecting(true);
-        window.location.replace(HOME_URL);
+        window.location.replace(
+          `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${HOME_URL}`,
+        );
       }
 
       return;

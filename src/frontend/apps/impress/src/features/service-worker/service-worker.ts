@@ -100,13 +100,13 @@ self.addEventListener('activate', function (event) {
  * Precache resources
  */
 const FALLBACK = {
-  offline: '/offline/',
-  docs: '/docs/[id]/',
-  images: '/assets/img-not-found.svg',
+  offline: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/offline/`,
+  docs: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/docs/[id]/`,
+  images: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/img-not-found.svg`,
 };
 const precacheResources = [
-  '/401/',
-  '/404/',
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/401/`,
+  `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/404/`,
   FALLBACK.offline,
   FALLBACK.images,
   FALLBACK.docs,
@@ -128,7 +128,7 @@ setCatchHandler(async ({ request, url, event }) => {
       return ApiPlugin.getApiCatchHandler();
 
     case request.destination === 'document': {
-      const isDocPath = /^\/docs\/([a-z0-9-]+)\/$/g.test(url.pathname);
+      const isDocPath = /\/docs\/([a-z0-9-]+)\/$/g.test(url.pathname);
       if (isDocPath) {
         return precacheStrategy.handle({ event, request: FALLBACK.docs });
       }

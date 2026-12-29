@@ -31,6 +31,6 @@ export const createInlineContentMappingInterlinkingLinkDocx =
       ],
       link:
         window.location.origin +
-        `/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`,
+        `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/docs/${inline.props.docId}/${inline.props.blockId ? `#${inline.props.blockId}` : ''}`,
     });
   };

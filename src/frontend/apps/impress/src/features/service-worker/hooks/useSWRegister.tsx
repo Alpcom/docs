@@ -12,7 +12,7 @@ export const useSWRegister = () => {
     const hadControllerAtStart = !!navigator.serviceWorker.controller;
 
     navigator.serviceWorker
-      .register(`/service-worker.js`)
+      .register(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/service-worker.js`)
       .then((registration) => {
         registration.onupdatefound = () => {
           const newWorker = registration.installing;

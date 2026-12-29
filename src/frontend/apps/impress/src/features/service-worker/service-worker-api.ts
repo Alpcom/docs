@@ -25,7 +25,7 @@ export const isApiUrl = (href: string) => {
   const { origin, pathname } = new URL(href);
   return (
     [self.location.origin, SW_DEV_API].includes(origin) &&
-    pathname.startsWith('/api/')
+    pathname.startsWith(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/api/`)
   );
 };
 
@@ -42,7 +42,7 @@ const isCollaborationUrl = (url: URL, endpoint: string) =>
  * The OIDC endpoints the browser navigates to during login and logout.
  */
 const AUTH_PATHNAME =
-  /^\/api\/v[^/]+\/(authenticate|callback|logout|logout-callback)\/$/;
+  /\/api\/v[^/]+\/(authenticate|callback|logout|logout-callback)\/$/;
 
 const isAuthUrl = (url: URL) =>
   isApiUrl(url.href) && AUTH_PATHNAME.test(url.pathname);

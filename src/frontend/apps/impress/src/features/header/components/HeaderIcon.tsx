@@ -49,7 +49,7 @@ export const HeaderIcon = () => {
       `}
     >
       <DotLottieReact
-        src="/assets/Docs-lottie.json"
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/assets/Docs-lottie.json`}
         autoplay={false}
         loop={false}
         dotLottieRefCallback={setDotLottie}

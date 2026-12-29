@@ -27,8 +27,10 @@ export const getAuthUrl = () => {
  */
 export const setAuthUrl = () => {
   if (
-    window.location.pathname !== '/' &&
-    window.location.pathname !== `${HOME_URL}/`
+    window.location.pathname !==
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/` &&
+    window.location.pathname !==
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${HOME_URL}`
   ) {
     safeSessionStorage.setItem(PATH_AUTH_SESSION_STORAGE, window.location.href);
   }
