@@ -1,5 +1,5 @@
 // backend.ts — the calls this server makes to the Docs Django backend, and the
-// public half of the RS256 key it signs them with.
+// public half of the ML-DSA-65 key it signs them with.
 //
 // `@y/hub` is faked for its logger; `global.fetch` is a spy. `./config.ts` runs
 // for real — it reads the same stubbed env.
@@ -31,9 +31,9 @@ const BASE_ENV = {
 
 const load = () => import('../src/backend.js');
 
-// A PKCS8 PEM for a fresh RS256 key, for the tests that need a configured signer.
+// A PKCS8 PEM for a fresh ML-DSA-65 key, for the tests that need a configured signer.
 const freshPrivateKeyPem = async (): Promise<string> => {
-  const { privateKey } = await generateKeyPair('RS256', { extractable: true });
+  const { privateKey } = await generateKeyPair('ML-DSA-65', { extractable: true });
   return exportPKCS8(privateKey);
 };
 
@@ -353,8 +353,8 @@ describe('the backend signing key', () => {
     const { backendPublicJwk } = await load();
 
     expect(backendPublicJwk).toMatchObject({
-      kty: 'RSA',
-      alg: 'RS256',
+      kty: 'AKP',
+      alg: 'ML-DSA-65',
       use: 'sig',
     });
     expect(backendPublicJwk).toHaveProperty('kid');
